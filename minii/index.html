@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Hospital Queue Management System</title>
+    <link rel="stylesheet" href="code.css">
+</head>
+<body>
+    
+<!-- 1. NAVIGATION BAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🏥 Hospital</div>
+        <div class="nav-links">
+            <a href="#">About</a>
+            <a href="#" id="contactLink">Contact</a>
+            <a href="#" id="doctorBtn">Doctor</a> <!-- added -->
+            <button id="startBtn" class="cta-btn">Get Started</button>
+        </div>
+    </div>
+</nav>
+
+<!-- 2. HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+    <h2>Queue Management</h2>
+        <p>Reduce patient wait times with intelligent prioritization</p>
+        <button class="hero-btn">Get Started</button>
+    </div>
+    <div class="hero-gallery">
+        <!-- 7 gallery images -->
+    </div>
+</section>
+
+<!-- 3. QUEUE MANAGEMENT SECTION (2-COLUMN) -->
+<section class="queue-section">
+    <div class="queue-container-main">
+        
+        <!-- LEFT: ADD PATIENT FORM -->
+        <div class="add-patient-card">
+            <span class="card-icon">➕</span>
+            <h3>Add New Patient</h3>
+            <form id="patientForm">
+                <input id="name" type="text" placeholder="Patient Name" required>
+                <input id="disease" type="text" placeholder="Disease/Condition" required>
+                <select id="severity" required>
+                    <option value="">Select Severity</option>
+                    <option value="critical">🔴 Critical</option>
+                    <option value="serious">🟠 Serious</option>
+                    <option value="moderate">🟡 Moderate</option>
+                    <option value="mild">🟢 Mild</option>
+                </select>
+                <!-- PRIORITY BAR -->
+                <div class="priority-bar-container">
+                    <label>Priority Level:</label>
+                    <div class="priority-bar">
+                        <div class="priority-fill"></div>
+                    </div>
+                    <div id="priorityLabel">Select a priority</div>
+                </div>
+                <button type="submit">Add Patient</button>
+            </form>
+        </div>
+
+        <!-- RIGHT: QUEUE DISPLAY -->
+        <div class="patient-queue-card">
+            <span class="card-icon">📋</span>
+            <h3>Live Patient Queue</h3>
+            <ul id="queueList">
+                <!-- DYNAMICALLY POPULATED BY JS -->
+                <li>Finding nearest hospitals...</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+        <!-- CONTACT / EMERGENCY NUMBERS MODAL -->
+        <div id="contactModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" id="contactModalClose">&times;</span>
+                <h2>Emergency Numbers — India</h2>
+                <div style="padding:8px 0">
+                    <ul style="list-style:none;padding:0;margin:0">
+                        <li style="padding:8px;border-bottom:1px solid #eee"><strong>112</strong> — All-in-one Emergency Helpline <a href="tel:112" style="float:right">Call</a></li>
+                        <li style="padding:8px;border-bottom:1px solid #eee"><strong>100</strong> — Police <a href="tel:100" style="float:right">Call</a></li>
+                        <li style="padding:8px;border-bottom:1px solid #eee"><strong>101</strong> — Fire Brigade <a href="tel:101" style="float:right">Call</a></li>
+                        <li style="padding:8px;border-bottom:1px solid #eee"><strong>102</strong> — Ambulance <a href="tel:102" style="float:right">Call</a></li>
+                        <li style="padding:8px;border-bottom:1px solid #eee"><strong>108</strong> — Medical/Fire/Ambulance (state service) <a href="tel:108" style="float:right">Call</a></li>
+                        <li style="padding:8px;border-bottom:1px solid #eee"><strong>1098</strong> — Child Helpline <a href="tel:1098" style="float:right">Call</a></li>
+                        <li style="padding:8px;border-bottom:1px solid #eee"><strong>181</strong> — Women Helpline <a href="tel:181" style="float:right">Call</a></li>
+                    </ul>
+                </div>
+                <div style="margin-top:12px;color:#666;font-size:13px">Tap a number to call (mobile) or use the number on a phone.</div>
+            </div>
+        </div>
+
+<!-- 4. BENEFITS SECTION (4 Cards) -->
+<section class="benefits">
+    <h2>Key Benefits</h2>
+    <div class="benefits-grid">
+        <div class="benefit-item">
+            <span class="benefit-icon">⏱️</span>
+            <h4>Reduce Wait Times</h4>
+            <p>Critical patients get priority attention</p>
+        </div>
+        <!-- 3 more benefit cards -->
+    </div>
+</section>
+
+<!-- 5. STATISTICS SECTION (3 Cards) -->
+<section class="stats-section">
+    <h2>System Performance</h2>
+    <div class="stats">
+        <div class="stat">
+            <h3>1000+</h3>
+            <p>Patients Managed Daily</p>
+        </div>
+        <!-- 40% Faster, 95% Satisfaction -->
+    </div>
+</section>
+
+<!-- 6. HOSPITAL FINDER -->
+<section class="contact-section">
+    <div class="hospital-finder">
+        <div class="finder-header">
+            <h3>Nearby Hospitals</h3>
+            <button class="location-btn">Get My Location</button>
+        </div>
+        <div class="hospital-results">
+            <div class="placeholder-text">
+                Click "Get My Location" to find hospitals near you
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. INSTRUCTION MODAL -->
+<div id="instructionModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>How to Use the System</h2>
+        <div class="instructions-container">
+            <!-- 6 Step-by-step instructions -->
+        </div>
+        <div class="modal-benefits">
+            <!-- Benefits list -->
+        </div>
+        <button class="close-btn">Got it, Start Now!</button>
+    </div>
+</div>
+
+<!-- DOCTOR LOGIN / SIGNUP MODAL -->
+<div id="doctorModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close" id="doctorModalClose">&times;</span>
+        <div class="doctor-forms" style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <!-- Signup -->
+            <form id="doctorSignupForm" style="flex:1;min-width:220px;">
+                <h3>Doctor Signup</h3>
+                <input id="doc_signup_name" type="text" placeholder="Full name" required>
+                <input id="doc_signup_username" type="text" placeholder="Username" required>
+                <input id="doc_signup_password" type="password" placeholder="Password" required>
+                <input id="doc_signup_hospital" type="text" placeholder="Hospital/Department" required>
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <!-- Login -->
+            <form id="doctorLoginForm" style="flex:1;min-width:220px;">
+                <h3>Doctor Login</h3>
+                <input id="doc_login_username" type="text" placeholder="Username" required>
+                <input id="doc_login_password" type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- DOCTOR DASHBOARD (modal-style) -->
+<div id="doctorDashboard" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close" id="doctorDashboardClose">&times;</span>
+        <div class="dashboard-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 id="doctorWelcome">Welcome, Doctor</h2>
+            <div>
+                <button id="doctorLogoutBtn">Logout</button>
+            </div>
+        </div>
+        <div class="dashboard-body">
+            <h3>Your Live Patient Queue</h3>
+            <ul id="doctorQueue">
+                <!-- Filled by JS from #queueList / mq_queue -->
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+// Small frontend logic to manage queue and doctor modal (replaces missing backend.js)
+function loadQueue(){ try{ const r=localStorage.getItem('mq_queue'); return r?JSON.parse(r):[] }catch(e){return[]} }
+function saveQueue(q){ try{ localStorage.setItem('mq_queue', JSON.stringify(q)); }catch(e){} }
+
+function renderQueue(){
+    const ul = document.getElementById('queueList');
+    const q = loadQueue();
+    ul.innerHTML = '';
+    if(q.length===0){ ul.innerHTML = '<li>No patients in queue</li>'; return }
+    q.forEach((p, i)=>{
+        const li = document.createElement('li');
+        li.innerHTML = `<div style="flex:1"><strong>${p.name}</strong> — ${p.disease} <span style="color:#666">(${p.severity})</span></div><div style="margin-left:12px">${p.arrivalTime}</div>`;
+        ul.appendChild(li);
+    })
+}
+
+function updateDoctorQueueModal(){
+    const el = document.getElementById('doctorQueue');
+    if(!el) return;
+    const q = loadQueue();
+    el.innerHTML = q.length? q.map(p=>`<li style="padding:6px;border-bottom:1px solid #eee">${p.name} — ${p.disease} <small style="color:#666">${p.severity}</small></li>`).join('') : '<li style="color:#666;padding:6px">No patients</li>';
+}
+
+document.getElementById('patientForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const disease = document.getElementById('disease').value.trim();
+    const severity = document.getElementById('severity').value || 'mild';
+    if(!name||!disease) return alert('Please fill name and disease');
+    const q = loadQueue();
+    q.push({ name, disease, severity, arrivalTime: new Date().toLocaleTimeString() });
+    saveQueue(q);
+    renderQueue(); updateDoctorQueueModal();
+    this.reset(); document.getElementById('priorityLabel').textContent = 'Select a priority';
+});
+
+// Priority bar handling
+document.getElementById('severity').addEventListener('change', function(){
+    const val = this.value;
+    const container = document.querySelector('.priority-bar-container');
+    container.classList.remove('critical','serious','moderate','mild');
+    if(val) container.classList.add(val);
+    const label = {critical:'Critical',serious:'Serious',moderate:'Moderate',mild:'Mild'}[val]||'Select a priority';
+    document.getElementById('priorityLabel').textContent = label;
+});
+
+// Modals: instructions and doctor
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+
+document.querySelectorAll('.modal .close').forEach(btn=> btn.addEventListener('click', function(){ this.closest('.modal').style.display='none'; }));
+document.querySelectorAll('.close-btn').forEach(b=> b.addEventListener('click', ()=> closeModal('instructionModal')));
+
+document.getElementById('doctorBtn')?.addEventListener('click', function(){ openModal('doctorModal'); });
+document.getElementById('doctorModalClose')?.addEventListener('click', ()=> closeModal('doctorModal'));
+document.getElementById('doctorDashboardClose')?.addEventListener('click', ()=> closeModal('doctorDashboard'));
+document.getElementById('contactLink')?.addEventListener('click', function(e){ e.preventDefault(); openModal('contactModal'); });
+document.getElementById('contactModalClose')?.addEventListener('click', function(){ closeModal('contactModal'); });
+
+// Hook doctor signup/login inside modal (simple localStorage-based flows)
+function loadDoctors(){ try{ const r=localStorage.getItem('mq_doctors'); return r?JSON.parse(r):[] }catch(e){return[]} }
+function saveDoctors(list){ try{ localStorage.setItem('mq_doctors', JSON.stringify(list)); }catch(e){} }
+
+document.getElementById('doctorSignupForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('doc_signup_username').value.trim().toLowerCase();
+    const password = document.getElementById('doc_signup_password').value;
+    if(!email||!password) return alert('Enter email and password');
+    const doctors = loadDoctors();
+    if(doctors.find(d=>d.email===email)){ alert('Account exists'); return }
+    doctors.push({ email, password }); saveDoctors(doctors);
+    sessionStorage.setItem('isDoctor','1'); sessionStorage.setItem('doctorEmail', email);
+    closeModal('doctorModal'); openModal('doctorDashboard'); updateDoctorQueueModal();
+});
+
+document.getElementById('doctorLoginForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('doc_login_username').value.trim().toLowerCase();
+    const password = document.getElementById('doc_login_password').value;
+    const doctors = loadDoctors();
+    const doc = doctors.find(d=>d.email===email && d.password===password);
+    if(!doc) return alert('Invalid credentials');
+    sessionStorage.setItem('isDoctor','1'); sessionStorage.setItem('doctorEmail', email);
+    closeModal('doctorModal'); openModal('doctorDashboard'); updateDoctorQueueModal();
+});
+
+document.getElementById('doctorLogoutBtn')?.addEventListener('click', function(){
+    sessionStorage.removeItem('isDoctor'); sessionStorage.removeItem('doctorEmail'); closeModal('doctorDashboard');
+});
+
+// Initialize
+function populateInstructionModal(){
+    const container = document.querySelector('.instructions-container');
+    const benefits = document.querySelector('.modal-benefits');
+    if(container) container.innerHTML = `
+        <ol>
+            <li>Open the "Add New Patient" form and enter patient details.</li>
+            <li>Choose the severity to set priority and submit to add to the live queue.</li>
+            <li>View the Live Patient Queue on the right; the highest-priority patients appear.</li>
+            <li>Doctors: Sign up or log in via the Doctor modal to view/manage the queue.</li>
+            <li>Use the Nearby Hospitals finder to locate nearby facilities (browser location permission required).</li>
+            <li>Manage timings and remove patients from the Doctor Dashboard as needed.</li>
+        </ol>`;
+    if(benefits) benefits.innerHTML = `
+        <ul>
+            <li>Reduce wait times with priority-based triage.</li>
+            <li>Simple local signup/login for doctors (stored in browser).</li>
+            <li>Persistent queue stored locally for quick testing.</li>
+        </ul>`;
+}
+
+document.getElementById('startBtn')?.addEventListener('click', function(){ populateInstructionModal(); openModal('instructionModal'); });
+document.querySelector('.hero-btn')?.addEventListener('click', function(){ populateInstructionModal(); openModal('instructionModal'); });
+document.querySelectorAll('.nav-links a').forEach(a=>{ if(a.textContent.trim().toLowerCase()==='about'){ a.addEventListener('click', function(e){ e.preventDefault(); populateInstructionModal(); openModal('instructionModal'); }) } });
+
+// HOSPITAL FINDER: geolocation + Overpass API
+function haversine(lat1, lon1, lat2, lon2){
+    function toRad(x){return x*Math.PI/180}
+    const R=6371e3; // meters
+    const φ1=toRad(lat1), φ2=toRad(lat2);
+    const Δφ=toRad(lat2-lat1), Δλ=toRad(lon2-lon1);
+    const a=Math.sin(Δφ/2)*Math.sin(Δφ/2)+Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)*Math.sin(Δλ/2);
+    const c=2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R*c; // meters
+}
+
+function showHospitalResults(items, userLat, userLon){
+    const container = document.querySelector('.hospital-results');
+    if(!container) return;
+    if(!items || items.length===0){ container.innerHTML = '<div style="padding:12px;color:#666">No hospitals found within 5 km.</div>'; return }
+    // Map elements to displayable list
+    const list = items.map(el=>{
+        const lat = el.lat || (el.center && el.center.lat);
+        const lon = el.lon || (el.center && el.center.lon);
+        const name = el.tags && el.tags.name ? el.tags.name : (el.tags && el.tags['amenity'] ? 'Hospital' : (el.name||'Hospital'));
+        const dist = lat? Math.round(haversine(userLat,userLon,lat,lon)) : null;
+        const osmLink = `https://www.openstreetmap.org/${el.type}/${el.id}`;
+        return { name, lat, lon, dist, osmLink };
+    }).sort((a,b)=> (a.dist||Infinity)-(b.dist||Infinity)).slice(0,15);
+
+    container.innerHTML = '<ul style="list-style:none;padding:0;margin:0">' + list.map(h=>{
+        const distText = h.dist!=null ? ` — ${Math.round(h.dist)} m` : '';
+        const maps = h.lat ? `<a href="https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lon}" target="_blank" rel="noopener">Map</a>` : '';
+        return `<li style="padding:10px;border-bottom:1px solid #eee"><strong>${h.name}</strong>${distText} <span style="float:right">${maps} <a href="${h.osmLink}" target="_blank" rel="noopener">OSM</a></span></li>`
+    }).join('') + '</ul>';
+}
+
+async function findHospitals(){
+    const resultsEl = document.querySelector('.hospital-results');
+    if(!navigator.geolocation){ resultsEl.innerHTML = '<div style="padding:12px;color:#c62828">Geolocation not supported by this browser.</div>'; return }
+    resultsEl.innerHTML = '<div style="padding:12px;color:#555">Locating… please allow location access.</div>';
+    navigator.geolocation.getCurrentPosition(async function(pos){
+        const lat = pos.coords.latitude; const lon = pos.coords.longitude;
+        resultsEl.innerHTML = `<div style="padding:12px;color:#555">Searching hospitals near ${lat.toFixed(4)}, ${lon.toFixed(4)}...</div>`;
+        // Overpass Q: hospitals within 5000m
+        const query = `[out:json][timeout:25];(node["amenity"="hospital"](around:5000,${lat},${lon});way["amenity"="hospital"](around:5000,${lat},${lon});relation["amenity"="hospital"](around:5000,${lat},${lon}););out center;`;
+        try{
+            const resp = await fetch('https://overpass-api.de/api/interpreter', { method:'POST', body: query });
+            if(!resp.ok) throw new Error('Overpass API error');
+            const data = await resp.json();
+            showHospitalResults(data.elements, lat, lon);
+        }catch(err){
+            resultsEl.innerHTML = '<div style="padding:12px;color:#c62828">Unable to fetch nearby hospitals. Try again later.</div>';
+        }
+    }, function(err){
+        const msg = err && err.message ? err.message : 'Location permission denied.';
+        resultsEl.innerHTML = `<div style="padding:12px;color:#c62828">${msg}</div>`;
+    }, { enableHighAccuracy:true, timeout:15000, maximumAge:0 });
+}
+
+document.querySelector('.location-btn')?.addEventListener('click', findHospitals);
+
+renderQueue(); updateDoctorQueueModal();
+</script>
+</body>
+</html>

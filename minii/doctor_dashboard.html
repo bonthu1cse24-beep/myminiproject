@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Doctor Dashboard - Timings</title>
+    <link rel="stylesheet" href="code.css">
+</head>
+<body>
+    <div class="login-card" style="max-width:900px;margin:40px auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2>Doctor Dashboard — Manage Timings</h2>
+            <div>
+                <button id="logoutBtn" class="login-btn" style="background:#ff6b6b">Logout</button>
+            </div>
+        </div>
+
+        <div id="authMessage" style="color:#c62828;margin-bottom:12px;display:none;">Unauthorized. Redirecting to login…</div>
+
+        <div id="dashboardContent">
+            <p>Below are the current patients in the queue. Edit arrival time to correct timing information.</p>
+            <table style="width:100%;border-collapse:collapse;margin-top:12px;">
+                <thead>
+                    <tr style="text-align:left;">
+                        <th style="padding:8px;border-bottom:1px solid #e6eefc;">#</th>
+                        <th style="padding:8px;border-bottom:1px solid #e6eefc;">Name</th>
+                        <th style="padding:8px;border-bottom:1px solid #e6eefc;">Disease</th>
+                        <th style="padding:8px;border-bottom:1px solid #e6eefc;">Severity</th>
+                        <th style="padding:8px;border-bottom:1px solid #e6eefc;">Arrival Time</th>
+                        <th style="padding:8px;border-bottom:1px solid #e6eefc;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="patientsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Require doctor auth via sessionStorage
+        if(!sessionStorage.getItem('isDoctor')){
+            document.getElementById('dashboardContent').style.display = 'none';
+            const msg = document.getElementById('authMessage');
+            msg.style.display = 'block';
+            setTimeout(()=> location.href = 'doctor_login.html', 1200);
+        }
+
+        function loadQueue() {
+            try { const raw = localStorage.getItem('mq_queue'); return raw ? JSON.parse(raw) : []; } catch(e){ return []; }
+        }
+
+        function saveQueue(q){ try{ localStorage.setItem('mq_queue', JSON.stringify(q)); }catch(e){}}
+
+        function renderTable(){
+            const tbody = document.getElementById('patientsTableBody');
+            const q = loadQueue();
+            tbody.innerHTML = '';
+            if(q.length === 0){
+                tbody.innerHTML = '<tr><td colspan="6" style="padding:12px;color:#666">No patients in queue</td></tr>';
+                return;
+            }
+
+            q.forEach((p, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="padding:8px;vertical-align:top">${idx+1}</td>
+                    <td style="padding:8px;vertical-align:top">${p.name}</td>
+                    <td style="padding:8px;vertical-align:top">${p.disease}</td>
+                    <td style="padding:8px;vertical-align:top">${p.severity}</td>
+                    <td style="padding:8px;vertical-align:top">
+                        <input data-idx="${idx}" class="arrival-input" value="${p.arrivalTime}" style="padding:6px;border:1px solid #dfe7f6;border-radius:6px;width:140px">
+                    </td>
+                    <td style="padding:8px;vertical-align:top">
+                        <button class="save-btn" data-idx="${idx}">Save</button>
+                        <button class="now-btn" data-idx="${idx}">Set Now</button>
+                        <button class="delete-btn" data-idx="${idx}" style="background:#ff6b6b;color:white;margin-left:6px">Remove</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Attach handlers
+            document.querySelectorAll('.save-btn').forEach(btn => btn.addEventListener('click', function(){
+                const idx = +this.dataset.idx;
+                const input = document.querySelector(`input[data-idx="${idx}"]`);
+                const q = loadQueue();
+                q[idx].arrivalTime = input.value;
+                saveQueue(q);
+                alert('Saved');
+            }));
+
+            document.querySelectorAll('.now-btn').forEach(btn => btn.addEventListener('click', function(){
+                const idx = +this.dataset.idx;
+                const now = new Date().toLocaleTimeString();
+                const input = document.querySelector(`input[data-idx="${idx}"]`);
+                input.value = now;
+            }));
+
+            document.querySelectorAll('.delete-btn').forEach(btn => btn.addEventListener('click', function(){
+                const idx = +this.dataset.idx;
+                const q = loadQueue();
+                if(!confirm(`Remove ${q[idx].name} from queue?`)) return;
+                q.splice(idx,1);
+                saveQueue(q);
+                renderTable();
+            }));
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', function(){
+            sessionStorage.removeItem('isDoctor');
+            sessionStorage.removeItem('doctorEmail');
+            location.href = 'doctor_login.html';
+        });
+
+        renderTable();
+    </script>
+</body>
+</html>

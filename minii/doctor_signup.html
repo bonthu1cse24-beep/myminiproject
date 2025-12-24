@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Sign Up - MediQueue</title>
+    <link rel="stylesheet" href="code.css">
+</head>
+<body>
+    <main class="login-page">
+        <div class="login-card">
+            <h2>Doctor Sign Up</h2>
+            <form id="doctorSignupForm" class="doctor-login-form">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="doctor@example.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Password" required>
+
+                <label for="confirm">Confirm Password</label>
+                <input id="confirm" name="confirm" type="password" placeholder="Confirm Password" required>
+
+                <button type="submit" class="login-btn">Create Account</button>
+            </form>
+            <p class="login-note">Already have an account? <a href="doctor_login.html">Sign in</a> · Back to <a href="forntend.html">Home</a></p>
+        </div>
+    </main>
+
+    <script>
+        function loadDoctors(){
+            try { const raw = localStorage.getItem('mq_doctors'); return raw ? JSON.parse(raw) : []; } catch(e){ return []; }
+        }
+
+        function saveDoctors(list){ try { localStorage.setItem('mq_doctors', JSON.stringify(list)); } catch(e){} }
+
+        document.getElementById('doctorSignupForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm').value;
+
+            if(password !== confirm){ alert('Passwords do not match'); return; }
+            if(password.length < 6){ if(!confirm('Password is short (<6 chars). Continue?')) return; }
+
+            const doctors = loadDoctors();
+            if(doctors.find(d => d.email === email)){
+                alert('An account with that email already exists. Please login.');
+                location.href = 'doctor_login.html';
+                return;
+            }
+
+            doctors.push({ email, password });
+            saveDoctors(doctors);
+            // Auto-login after signup
+            sessionStorage.setItem('isDoctor','1');
+            sessionStorage.setItem('doctorEmail', email);
+            alert('Account created. Redirecting to dashboard.');
+            location.href = 'doctor_dashboard.html';
+        });
+    </script>
+</body>
+</html>

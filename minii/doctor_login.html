@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Login - MediQueue</title>
+    <link rel="stylesheet" href="code.css">
+</head>
+<body>
+    <main class="login-page">
+        <div class="login-card">
+            <h2>Doctor Login</h2>
+            <form id="doctorLoginForm" class="doctor-login-form">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="doctor@example.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Password" required>
+
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+            <p class="login-note">Don't have an account? <a href="doctor_signup.html">Sign up</a> · Back to <a href="forntend.html">Home</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Client-side auth using stored doctor accounts in localStorage (mq_doctors)
+        // mq_doctors is an array of { email, password }
+        function loadDoctors(){
+            try { const raw = localStorage.getItem('mq_doctors'); return raw ? JSON.parse(raw) : []; } catch(e){ return []; }
+        }
+
+        document.getElementById('doctorLoginForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+
+            const doctors = loadDoctors();
+            const doctor = doctors.find(d => d.email.toLowerCase() === email && d.password === password);
+            if(doctor){
+                sessionStorage.setItem('isDoctor','1');
+                sessionStorage.setItem('doctorEmail', doctor.email);
+                location.href = 'doctor_dashboard.html';
+                return;
+            }
+
+            alert('Invalid credentials. If you don\'t have an account, please sign up.');
+        });
+    </script>
+</body>
+</html>
